@@ -68,6 +68,14 @@ const DARK_STATUS = { win: "#1baf7a", draw: "#8b8f96", loss: "#d03b3b" };
 const LIGHT_STATUS = { win: "#0d8659", draw: "#7c7f85", loss: "#c0332f" };
 
 const STYLES = {
+  frost: {
+    mode: "light", surf: "#F5F7FB", ink: "#15191F", ink2: "#545B6C", rule: "#DAE1EE",
+    acc: "#125BC4", edge: "#DAE1EE", face: FACE_SANS, display: FACE_SANS, trait: "plain",
+  },
+  carbon: {
+    mode: "dark", surf: "#15161B", ink: "#FAFAFF", ink2: "#B4BAC5", rule: "#34363F",
+    acc: "#83CAFF", edge: "#34363F", face: FACE_SANS, display: FACE_SANS, trait: "plain",
+  },
   dusk: {
     mode: "dark", surf: "#14152D", ink: "#FFF2DD", ink2: "#BCBADA", rule: "#383959",
     acc: "#FFAF79", edge: "#383959", face: FACE_SANS, display: FACE_SANS, trait: "dusk",
@@ -946,7 +954,123 @@ ${cols}
 
 // Nome de arquivo → renderer. Prefixo próprio (`chess-<card>`) para não colidir
 // com `chess-stats-<estilo>`.
+// The three formats share type, contrast and geometry across every palette.
+const modesBySpeed = ["rapid", "blitz", "bullet", "daily"];
+function renderRings(ctx, style) {
+  const t = tokens(style);
+  const heading =
+    txt(32, 45, "Win rate", { s: 24, w: 700 }) +
+    txt(744, 44, "All games", { s: 17, a: "end", f: t.ink2 });
+  let body = heading;
+  modesBySpeed.forEach((mode, i) => {
+    const { wins, losses, draws, rating } = ctx.data[mode];
+    const total = wins + losses + draws;
+    const pct = total ? Math.round((wins * 100) / total) : null;
+    const x = 114 + 183 * i;
+    const circle = `cx="${x}" cy="126" r="53" stroke-width="11" fill="none"`;
+    body += `<circle ${circle} stroke="${t.rule}"/>`;
+    if (pct)
+      body += `<circle ${circle} pathLength="100" stroke="${t.acc}" stroke-dasharray="${pct} 100" stroke-linecap="round" transform="rotate(-90 ${x} 126)"/>`;
+    body +=
+      txt(x, 135, total ? pct + "%" : "—", { a: "middle", w: 700, s: 25 }) +
+      txt(x, 221, mode[0].toUpperCase() + mode.slice(1), {
+        s: 17,
+        a: "middle",
+        f: t.ink2,
+      }) +
+      txt(x, 257, rating || "—", { s: 31, a: "middle", w: 700 });
+  });
+  return card(778, 288, style, `Win rates and ratings for ${ctx.user}`, body);
+}
+
+function renderPulse(ctx, style) {
+  const t = tokens(style);
+  const recent = ctx.data.rapid.history.slice(-30);
+  const pts = chartPoints(recent, 33, 742, 126, 240);
+  const last = pts.at(-1);
+  let body =
+    pieceMark("rapid", 48, 55, 31) +
+    txt(81, 53, "Rapid", { s: 25, w: 700 }) +
+    txt(745, 52, gamesLabel(pts.length), { a: "end", s: 18, f: t.ink2 });
+  body += txt(31, 111, ctx.data.rapid.rating || "—", {
+    s: 51,
+    w: 700,
+    ls: "-.04em",
+  });
+  if (pts.length > 1) {
+    const diff = last.rating - pts[0].rating;
+    const path = smoothPath(pts);
+    body +=
+      txt(173, 106, deltaText(diff), { s: 23, w: 600, f: t.acc }) +
+      `<defs><linearGradient id="area" x2="0" y2="1"><stop stop-color="${t.acc}" stop-opacity=".28"/><stop offset="1" stop-color="${t.acc}" stop-opacity="0"/></linearGradient></defs>
+   <path d="${path}V252H33Z" fill="url(#area)"/><path d="${path}" class="ln" style="stroke-width:4"/>
+   <circle cx="742" cy="${last.y}" r="13" fill="${t.acc}" opacity=".2"/><circle cx="742" cy="${last.y}" r="6" fill="${t.acc}"/>`;
+    for (const [x, g, a] of [
+      [33, recent[0], "start"],
+      [745, recent.at(-1), "end"],
+    ])
+      body += txt(x, 272, g.date.toISOString().slice(0, 10), {
+        s: 16,
+        f: t.ink2,
+        a,
+      });
+  } else
+    body += txt(32, 184, "Play two rapid games to see a trend", {
+      s: 20,
+      f: t.ink2,
+    });
+  return card(778, 300, style, `${ctx.user} · Rapid rating history`, body);
+}
+
+function renderPocket(ctx, style) {
+  const t = tokens(style),
+    g = ctx.games.at(-1),
+    last = ctx.replay?.frames.at(-1);
+  let body = g ? board(g, t, 22, 22, 30, last) : pieceMark("blitz", 147, 218, 164);
+  body += txt(294, 54, "Last game", { s: 18, f: t.ink2, w: 600 });
+  if (!g)
+    return card(
+      778,
+      284,
+      style,
+      "No games yet",
+      body + txt(294, 115, "No games yet", { s: 36, w: 700 }),
+    );
+  const result = { w: "Victory", d: "Draw", l: "Defeat" }[g.outcome];
+  const label = MODE_LABELS[g.mode] || "CHESS";
+  const history = ctx.data[g.mode]?.history || [];
+  const record = tally(history.slice(-10));
+  body +=
+    txt(747, 54, label, { a: "end", s: 15, f: t.acc, w: 700, ls: ".08em" }) +
+    txt(292, 112, result, { s: 46, w: 700, ls: "-.035em" }) +
+    txt(749, 111, esc(last?.san || ""), { s: 33, w: 600, f: t.acc, a: "end" }) +
+    txt(295, 148, "vs " + esc(clip(g.opp, 22)), { s: 20, f: t.ink2 }) +
+    txt(747, 148, g.rating || "—", { s: 20, a: "end", w: 600 }) +
+    hline(295, 175, 748, 175) +
+    txt(295, 210, "Last " + history.slice(-10).length, { s: 17, f: t.ink2 }) +
+    txt(748, 210, `${record.w}W   ${record.d}D   ${record.l}L`, {
+      s: 17,
+      a: "end",
+      w: 600,
+    });
+  history.slice(-10).forEach(({ outcome }, i) => {
+    const x = 295 + i * 46;
+    body +=
+      `<rect x="${x}" y="225" width="39" height="34" rx="10" fill="${t.acc}" opacity="${outcome === "w" ? 0.2 : 0.045}"/>` +
+      txt(x + 19.5, 248, outcome.toUpperCase(), {
+        a: "middle",
+        s: 17,
+        w: 700,
+        f: outcome === "w" ? t.acc : t.ink2,
+      });
+  });
+  return card(778, 284, style, `${result} vs ${g.opp} · ${label}`, body);
+}
+
 const README_CARDS = {
+  rings: renderRings,
+  pulse: renderPulse,
+  pocket: renderPocket,
   studio: renderStudio,
   activity: renderActivity,
   gitlog: renderGitlog,

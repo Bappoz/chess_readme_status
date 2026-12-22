@@ -5,7 +5,7 @@ import fs from 'node:fs';
 test('Claude covers the complete premium card matrix with self-contained SVGs', () => {
   const files = fs.readdirSync('assets');
   const variants = files.filter(name => name.endsWith('-claude.svg'));
-  assert.equal(variants.length, 23);
+  assert.equal(variants.length, 26);
   for (const name of variants) {
     assert.ok(files.includes(name.replace('-claude.svg', '.svg')), name);
     const svg = fs.readFileSync(`assets/${name}`, 'utf8');

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 840 200" width="840" height="200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Chess.com stats for bappozl across blitz, rapid, bullet and daily">
+<style>svg{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif}text{fill:#FAFAFF;white-space:pre}.bg{fill:#15161B;stroke:#34363F;stroke-width:2}.acc{fill:#83CAFF}.win{fill:#1baf7a}.draw{fill:#8b8f96}.loss{fill:#d03b3b}.lbl{font-size:10px;font-weight:600;letter-spacing:.18em;fill:#B4BAC5}.cap{font-size:10.5px;font-weight:500;fill:#B4BAC5}.num{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-weight:700;letter-spacing:-.02em}.tick{font-size:9px;font-weight:500;fill:#B4BAC5;opacity:.75}.dl{font-size:10px;font-weight:600}.rule{stroke:#34363F;stroke-width:1;fill:none}.grid{stroke:#34363F;stroke-width:1;fill:none;opacity:.7}.ln{fill:none;stroke:#83CAFF;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.ring{stroke:#15161B;stroke-width:2}.hollow{fill:none;stroke-width:1.5}.sq{fill:#FAFAFF;opacity:.035}</style>
+<rect class="bg" width="840" height="200" rx="18"/>
+
+<text class="lbl" x="26" y="38">CHESS.COM</text>
+<text class="cap" x="114" y="38">@bappozl</text>
+<text class="cap" x="814" y="38" text-anchor="end">2,420 games · updated every 6h</text>
+<line class="rule" x1="26" y1="52" x2="814" y2="52"/>
+
+<g class="acc" transform="translate(44.5,71.6) scale(0.1500)"><path fill-rule="evenodd" d="M54 6L50 19C40 21 31 27 24 36L13 51C10 55 11 60 15 63L20 66C24 68 28 67 31 64L40 56C45 58 50 57 54 54C54 64 46 70 40 79H72C73 56 70 36 62 22L65 7L59 15zM41.2 36a3.2 3.2 0 1 0-6.4 0 3.2 3.2 0 1 0 6.4 0z"/><path d="M70 14C80 30 84 54 83 79H76.5C77 55 74 36 66.5 23z"/><path d="M24 82h52a7 7 0 0 1 7 7v7H17v-7a7 7 0 0 1 7-7z"/></g>
+<text class="lbl" x="66" y="84">BLITZ</text>
+<text class="num" x="46" y="114" style="font-size:34px">1,060</text>
+<path class="ln" style="stroke-width:1.6" d="M46.0 143.3C47.4 142.9 51.5 141.6 54.3 140.7C57.0 139.8 59.8 139.0 62.5 138.1C65.3 137.3 68.0 135.5 70.8 135.5C73.5 135.5 76.3 138.1 79.1 138.1C81.8 138.1 84.6 136.4 87.3 135.5C90.1 134.7 92.8 134.0 95.6 133.3C98.3 132.6 101.1 132.1 103.8 131.4C106.6 130.6 109.4 129.6 112.1 128.8C114.9 127.9 117.6 127.1 120.4 126.2C123.1 125.3 125.9 123.3 128.6 123.3C131.4 123.2 134.1 125.0 136.9 125.9C139.6 126.7 142.4 127.6 145.2 128.5C147.9 129.3 150.7 131.0 153.4 131.0C156.2 131.0 158.9 129.3 161.7 128.5C164.4 127.6 167.2 126.7 169.9 125.9C172.7 125.0 175.5 124.2 178.2 123.3C181.0 122.4 183.7 120.7 186.5 120.7C189.2 120.8 192.0 122.7 194.7 123.6C197.5 124.5 201.6 125.8 203.0 126.2"/><circle class="acc ring" cx="203.0" cy="126.2" r="2.6"/>
+<path fill="#1baf7a" d="M51 161L55 167H47Z"/><text class="dl" x="62" y="168" fill="#1baf7a">+53</text>
+<text class="cap" x="203" y="168" text-anchor="end">52% · 999</text><line class="rule" x1="223.0" y1="64" x2="223.0" y2="178"/>
+<g class="acc" transform="translate(241.5,71.6) scale(0.1500)"><circle cx="20" cy="22" r="4.5"/><circle cx="35" cy="13" r="4.5"/><circle cx="50" cy="10" r="4.5"/><circle cx="65" cy="13" r="4.5"/><circle cx="80" cy="22" r="4.5"/><path d="M30 62L22 30L31 45L36 21L43 43L50 18L57 43L64 21L69 45L78 30L70 62z"/><path d="M33 65h34a2.5 2.5 0 0 1 0 5H33a2.5 2.5 0 0 1 0-5z"/><path d="M33 73h34l5 6H28z"/><path d="M24 82h52a7 7 0 0 1 7 7v7H17v-7a7 7 0 0 1 7-7z"/></g>
+<text class="lbl" x="263" y="84">RAPID</text>
+<text class="num" x="243" y="114" style="font-size:34px">1,405</text>
+<path class="ln" style="stroke-width:1.6" d="M243.0 143.3C244.4 143.0 248.5 141.7 251.3 141.7C254.0 141.7 256.8 143.3 259.5 143.3C262.3 143.3 265.0 142.2 267.8 141.7C270.5 141.1 273.3 140.6 276.1 140.1C278.8 139.5 281.6 139.0 284.3 138.5C287.1 137.9 289.8 137.4 292.6 136.8C295.3 136.3 298.1 135.8 300.8 135.2C303.6 134.7 306.4 134.2 309.1 133.6C311.9 133.1 314.6 132.5 317.4 132.0C320.1 131.5 322.9 130.9 325.6 130.4C328.4 129.8 331.1 129.3 333.9 128.8C336.6 128.2 339.4 127.4 342.2 127.2C344.9 126.9 347.7 127.4 350.4 127.2C353.2 126.9 355.9 126.1 358.7 125.5C361.4 125.0 364.2 124.5 366.9 123.9C369.7 123.4 372.5 122.3 375.2 122.3C378.0 122.3 380.7 123.9 383.5 123.9C386.2 123.9 389.0 122.9 391.7 122.3C394.5 121.8 398.6 121.0 400.0 120.7"/><circle class="acc ring" cx="400.0" cy="120.7" r="2.6"/>
+<path fill="#1baf7a" d="M248 161L252 167H244Z"/><text class="dl" x="259" y="168" fill="#1baf7a">+112</text>
+<text class="cap" x="400" y="168" text-anchor="end">56% · 797</text><line class="rule" x1="420.0" y1="64" x2="420.0" y2="178"/>
+<g class="acc" transform="translate(438.5,71.6) scale(0.1500)"><circle cx="50" cy="22" r="13"/><path d="M37 38h26a2.5 2.5 0 0 1 0 5H37a2.5 2.5 0 0 1 0-5z"/><path d="M42 46h16c1 13 5 24 13 33H29c8-9 12-20 13-33z"/><path d="M24 82h52a7 7 0 0 1 7 7v7H17v-7a7 7 0 0 1 7-7z"/></g>
+<text class="lbl" x="460" y="84">BULLET</text>
+<text class="num" x="440" y="114" style="font-size:34px">815</text>
+<path class="ln" style="stroke-width:1.6" d="M440.0 134.9C441.4 135.3 445.5 136.7 448.3 137.6C451.0 138.5 453.8 139.3 456.5 140.3C459.3 141.2 462.0 143.2 464.8 143.3C467.5 143.3 470.3 140.6 473.1 140.6C475.8 140.6 478.6 143.3 481.3 143.3C484.1 143.3 486.8 141.5 489.6 140.6C492.3 139.7 495.1 138.9 497.8 137.9C500.6 136.9 503.4 135.8 506.1 134.9C508.9 133.9 511.6 132.2 514.4 132.2C517.1 132.2 519.9 134.9 522.6 134.9C525.4 134.9 528.1 133.1 530.9 132.2C533.6 131.3 536.4 130.4 539.2 129.5C541.9 128.6 544.7 127.7 547.4 126.8C550.2 125.9 552.9 125.0 555.7 124.1C558.4 123.2 561.2 121.4 563.9 121.4C566.7 121.4 569.5 124.1 572.2 124.1C575.0 124.0 577.7 121.2 580.5 121.0C583.2 120.9 586.0 123.5 588.7 123.4C591.5 123.3 595.6 121.2 597.0 120.7"/><circle class="acc ring" cx="597.0" cy="120.7" r="2.6"/>
+<path fill="#1baf7a" d="M445 161L449 167H441Z"/><text class="dl" x="456" y="168" fill="#1baf7a">+42</text>
+<text class="cap" x="597" y="168" text-anchor="end">52% · 623</text><line class="rule" x1="617.0" y1="64" x2="617.0" y2="178"/>
+<g class="acc" transform="translate(635.5,71.6) scale(0.1500)"><path d="M46 3h8v7h8v8h-8v9h-8v-9h-8v-8h8z"/><path d="M28 34c7-2 14-3 22-3s15 1 22 3c4 8 2 20-6 28H34c-8-8-10-20-6-28z"/><path d="M33 65h34a2.5 2.5 0 0 1 0 5H33a2.5 2.5 0 0 1 0-5z"/><path d="M33 73h34l5 6H28z"/><path d="M24 82h52a7 7 0 0 1 7 7v7H17v-7a7 7 0 0 1 7-7z"/></g>
+<text class="lbl" x="657" y="84">DAILY</text>
+<text class="num" x="637" y="114" style="font-size:34px">313</text>
+<text class="tick" x="637" y="140">no recent games</text>
+
+<text class="cap" x="794" y="168" text-anchor="end">0% · 1</text>
+</svg>

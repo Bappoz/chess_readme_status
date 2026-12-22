@@ -6,13 +6,13 @@ import { replay } from '../scripts/replay.js';
 test('all themes have a static, self-contained Studio and all Dusk variants exist', () => {
   const files = fs.readdirSync('assets');
   const cards = files.filter(f=>f.startsWith('chess-studio'));
-  assert.equal(cards.length,17);
+  assert.equal(cards.length,19);
   for(const name of cards) {
     const svg=fs.readFileSync('assets/'+name,'utf8');
     assert.match(svg,/LAST GAME/);
     assert.doesNotMatch(svg,/<script|<image|<foreignObject|@import|NaN|undefined/);
   }
-  assert.equal(files.filter(f=>f.endsWith('-dusk.svg')).length,23);
+  assert.equal(files.filter(f=>f.endsWith('-dusk.svg')).length,26);
 });
 
 test('replay includes starting board, correct ply and no raw PGN', () => {
@@ -26,3 +26,19 @@ test('replay includes starting board, correct ply and no raw PGN', () => {
   assert.equal(replay(null,[]),null);
   assert.equal(replay({...game,fen:''},[source]),null);
 });
+
+test("Frost and Carbon cover the matrix and preserve the new layouts",()=>{
+ const files=fs.readdirSync("assets")
+ for(const theme of ["carbon","frost"]){
+  assert.equal(files.filter(f=>f.endsWith("-"+theme+".svg")).length,26)
+ }
+ for(const [layout,mark] of [["pocket","Last game"],["rings","Win rate"],["pulse","Rapid"]]){
+  const variants=files.filter(f=>f.startsWith('chess-'+layout)&&f.endsWith('.svg'))
+  assert.equal(variants.length,19)
+  for(const file of variants){
+   const svg=fs.readFileSync('assets/'+file,'utf8')
+   assert.ok(svg.includes(mark))
+   assert.doesNotMatch(svg,/<script|<image|<foreignObject|@import|NaN|undefined/)
+  }
+ }
+})
