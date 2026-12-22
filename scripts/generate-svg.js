@@ -1,3 +1,4 @@
+import { replay } from './replay.js';
 import fs from "node:fs";
 import path from "node:path";
 
@@ -67,6 +68,10 @@ const DARK_STATUS = { win: "#1baf7a", draw: "#8b8f96", loss: "#d03b3b" };
 const LIGHT_STATUS = { win: "#0d8659", draw: "#7c7f85", loss: "#c0332f" };
 
 const STYLES = {
+  dusk: {
+    mode: "dark", surf: "#14152D", ink: "#FFF2DD", ink2: "#BCBADA", rule: "#383959",
+    acc: "#FFAF79", edge: "#383959", face: FACE_SANS, display: FACE_SANS, trait: "dusk",
+  },
   claude: {
     mode: "dark", surf: "#17120F", ink: "#F5EDE5", ink2: "#B9A79B", rule: "#3B2C26",
     acc: "#E88B5A", edge: "#3B2C26", face: FACE_SANS, display: FACE_SERIF, trait: "editorial",
@@ -313,6 +318,8 @@ function sparkline(history, x0, x1, yTop, yBottom, cls = "ln") {
 // (grid, escala tipográfica, marcas) é o mesmo em todas — é isso que faz
 // parecer uma família, não 8 templates soltos.
 function backdrop(t, w, h) {
+  if (t.trait === "dusk")
+    return `<defs><radialGradient id="sky" cx="85%" cy="0%" r="90%"><stop stop-color="#734484" stop-opacity=".34"/><stop offset="1" stop-color="#14152D" stop-opacity="0"/></radialGradient></defs><rect width="${w}" height="${h}" fill="url(#sky)" rx="16"/>`;
   if (t.trait === "board") {
     let sq = "";
     for (let r = 0; r < 3; r++)
@@ -756,19 +763,20 @@ function renderCode(ctx, styleName) {
 // Tabuleiro com a posição final da partida mais recente, visto do lado do
 // jogador, com o desfecho em manchete.
 
-function renderLastGame(ctx, styleName) {
-  const t = tokens(styleName);
-  const W = 540, H = 236, c = 23.5, bx = 24, by = 24, x = 240;
-  const g = ctx.games[ctx.games.length - 1];
+function board(g,t,bx,by,c,last) {
   const dark = t.mode === "dark";
   const sqL = mix(t.surf, t.ink, dark ? 0.16 : 0.03), sqD = mix(t.surf, t.ink, dark ? 0.06 : 0.14);
   const white = { fill: mix(t.ink, "#ffffff", dark ? 0.5 : 1), line: dark ? mix(t.surf, "#000000", 0.4) : t.ink };
   const black = { fill: dark ? mix(t.surf, t.ink, 0.1) : mix(t.ink, t.surf, 0.3), line: dark ? t.ink2 : t.ink };
   let sq = "", pcs = "";
-  for (let r = 0; r < 8; r++)
-    for (let k = 0; k < 8; k++)
-      sq += `<rect x="${(bx + k * c).toFixed(1)}" y="${(by + r * c).toFixed(1)}" width="${c}" height="${c}" fill="${(r + k) % 2 ? sqD : sqL}"/>`;
   const flip = g?.color === "b";
+  for (let r = 0; r < 8; r++)
+    for (let k = 0; k < 8; k++) {
+      const coord = "abcdefgh"[flip ? 7-k : k] + (flip ? r+1 : 8-r);
+      const highlight = last && (coord === last.from || coord === last.to);
+      sq += `<rect x="${(bx + k * c).toFixed(1)}" y="${(by + r * c).toFixed(1)}" width="${c}" height="${c}" fill="${highlight ? t.acc : (r + k) % 2 ? sqD : sqL}"/>`;
+
+    }
   (g?.fen || "").split(" ")[0].split("/").slice(0, 8).forEach((rank, r) => {
     let col = 0;
     for (const ch of rank) {
@@ -782,8 +790,45 @@ function renderLastGame(ctx, styleName) {
       col++;
     }
   });
-  let body = `<clipPath id="bd"><rect x="${bx}" y="${by}" width="${c * 8}" height="${c * 8}" rx="5"/></clipPath><g clip-path="url(#bd)">${sq}</g>${pcs}` +
-    `<rect x="${bx}" y="${by}" width="${c * 8}" height="${c * 8}" rx="5" fill="none" stroke="${t.rule}"/>` + txt(x, 42, "LAST GAME", { cls: "lbl" });
+  return `<clipPath id="bd"><rect x="${bx}" y="${by}" width="${c * 8}" height="${c * 8}" rx="5"/></clipPath><g clip-path="url(#bd)">${sq}</g>${pcs}` +
+    `<rect x="${bx}" y="${by}" width="${c * 8}" height="${c * 8}" rx="5" fill="none" stroke="${t.rule}"/>`;
+}
+
+function renderStudio(ctx, styleName) {
+  const t = tokens(styleName);
+  const g = ctx.games.at(-1);
+  const last = ctx.replay?.frames.at(-1);
+  const small = {s:15, w:600, ff:FACE_MONO, f:t.ink2};
+  const label = {s:19,w:600};
+  const result = {w:"Win", d:"Draw", l:"Loss"}[g?.outcome];
+  const outcome = g ? `${result}  ·  ${last?.san || MODE_LABELS[g.mode] || "Chess"}` : "No games yet";
+  let body = txt(26,39,"LAST GAME",small) +
+    txt(274,39,esc(outcome),{...label,a:"end",f:t.acc}) +
+    board(g,t,26,58,31,last) +
+    txt(312,39,esc(clip(ctx.user,20)),{s:22,w:700}) +
+    txt(752,39,"CHESS.COM",{...small,a:"end",f:t.acc}) +
+    hline(312,58,752,58);
+  ["rapid","blitz","bullet","daily"].forEach((mode,i) => {
+    const d = ctx.data[mode], y = 95 + 58*i;
+    const games = d.history.slice(-20);
+    const delta = games.length > 1 ? games.at(-1).rating-games[0].rating : null;
+    body += pieceMark(mode,326,y,26) +
+      txt(354,y,mode[0].toUpperCase()+mode.slice(1),label) +
+      txt(524,y,d.rating || "—",{s:29,w:700,a:"end",ff:t.display}) +
+      sparkline(games,552,665,y-30,y+5) +
+      txt(752,y,delta === null ? "—" : deltaText(delta),{...small,s:17,a:"end",f:t.ink}) +
+      hline(312,y+21,752,y+21);
+  });
+  body += txt(312,325,"RATING CHANGE",{...small}) +
+    txt(752,325,"LAST 20 GAMES / MODE",{...small,a:"end"});
+  return card(778,350,styleName,`${ctx.user} · ${outcome} · rating trends`,body);
+}
+
+function renderLastGame(ctx, styleName) {
+  const t = tokens(styleName);
+  const W = 540, H = 236, c = 23.5, bx = 24, by = 24, x = 240;
+  const g = ctx.games[ctx.games.length - 1];
+  let body = board(g,t,bx,by,c) + txt(x, 42, "LAST GAME", { cls: "lbl" });
   if (!g) return card(W, H, styleName, `No recent games for ${ctx.user}`, body + txt(x, 76, "No games yet", { cls: "num", s: 23 }));
   const head = g.outcome === "w" ? `Won ${HOW[g.how] || ""}`.trim() : g.outcome === "l" ? `Lost ${HOW[g.how] || ""}`.trim() : "Draw";
   const fen = g.fen.split(" ");
@@ -902,6 +947,7 @@ ${cols}
 // Nome de arquivo → renderer. Prefixo próprio (`chess-<card>`) para não colidir
 // com `chess-stats-<estilo>`.
 const README_CARDS = {
+  studio: renderStudio,
   activity: renderActivity,
   gitlog: renderGitlog,
   ticker: renderTicker,
@@ -920,7 +966,7 @@ function loadCache() {
     if (fs.existsSync(CACHE_FILE)) {
       const cacheData = JSON.parse(fs.readFileSync(CACHE_FILE, "utf8"));
       const cacheAge = Date.now() - cacheData.timestamp;
-      if (cacheAge < CACHE_MAX_AGE) {
+      if (cacheData.username === CHESS_USERNAME && cacheAge < CACHE_MAX_AGE) {
         console.log(`  Loaded cache (${Math.round(cacheAge / (1000 * 60 * 60))}h old)`);
         return cacheData;
       } else {
@@ -1101,6 +1147,8 @@ async function main() {
   }
 
   const ctx = { user: CHESS_USERNAME, data: allData, games: digestGames(allGames, CHESS_USERNAME), now: Date.now() };
+  ctx.replay = replay(ctx.games.at(-1), allGames);
+  fs.writeFileSync(path.join(OUTPUT_DIR, "replay.json"), JSON.stringify(ctx.replay) + "\n");
   const perStyle = modes.length * 3 + 1 + Object.keys(README_CARDS).length;
 
   // Generate SVGs for all styles × all card types
@@ -1130,6 +1178,7 @@ async function main() {
       console.log(`  ✓ ${styleName} (${perStyle} files)`);
     } catch (error) {
       console.error(`  ✗ ${styleName} failed: ${error.message}`);
+      throw error;
     }
   }
 

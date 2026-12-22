@@ -2,13 +2,34 @@
 
 Chess.com stats for your GitHub profile, auto-updated via Actions — no server required.
 
+[![Studio in Dusk · final position, last move and ratings](assets/chess-studio-dusk.svg)](https://lucas-zanetti.is-a.dev/#chess)
+
+**[Replay the game & try the card builder](https://lucas-zanetti.is-a.dev/#chess)** · [Chess.com](https://www.chess.com/member/bappozl) · [Set up your own cards](#quick-start)
+
+Studio shows your side of the board. The highlighted squares mark the last move. Each line and signed change covers up to 20 games in that time control. Expand a view below to compare layouts.
+
+<details><summary>Opening repertoire</summary>
+
+![Most played openings](assets/chess-openings-dusk.svg)
+</details>
+<details><summary>Results by colour</summary>
+
+![White and black records](assets/chess-colors-dusk.svg)
+</details>
+<details><summary>Recent games</summary>
+
+![Game log](assets/chess-gitlog-dusk.svg)
+</details>
+
+The demo uses Bappoz’s data. Forks can use their own `assets/replay.json` for playback. It contains the initial position and one board per half-move, or `null` when no replay is available. Cards stay static for GitHub.
+
 ## Features
 
 - **Free** — GitHub Actions + static SVG, no server
 - **Auto-updates** — runs every 6 hours
-- **16 styles** — claude, premium, editorial, wood, tech, glass, piece, light, light-editorial, chess, matrix, midnight, neon, ocean, github, github-light
-- **13 card types** — summary, line chart, hero card, plus README formats: activity calendar, git log, ticker, chessfetch, code card, last game board, white vs black, openings, medallions, bare type
-- **352 SVGs** — all styles × all card types generated automatically
+- **17 styles** — dusk, claude, premium, editorial, wood, tech, glass, piece, light, light-editorial, chess, matrix, midnight, neon, ocean, github, github-light
+- **14 card types** — studio, summary, line chart, hero card, plus README formats: activity calendar, git log, ticker, chessfetch, code card, last game board, white vs black, openings, medallions, bare type
+- **391 SVGs** — all styles × all card types generated automatically
 
 ## Quick Start
 
@@ -37,6 +58,7 @@ Chess.com stats for your GitHub profile, auto-updated via Actions — no server 
 ## URL pattern
 
 ```
+chess-studio-dusk.svg                    # board and ratings, dusk
 chess-stats.svg                          # summary, premium dark (default)
 chess-stats-{style}.svg                  # summary, other style
 chess-stats-{mode}.svg                   # line chart, premium dark
@@ -52,7 +74,7 @@ chess-{card}-{style}.svg                 # README formats, other style
 
 **`{mode}`**: `blitz` · `rapid` · `bullet` · `daily`
 
-**`{style}`**: `claude` · `editorial` · `wood` · `tech` · `glass` · `piece` · `light` · `light-editorial` · `chess` · `matrix` · `midnight` · `neon` · `ocean` · `github` · `github-light`
+**`{style}`**: `dusk` · `claude` · `editorial` · `wood` · `tech` · `glass` · `piece` · `light` · `light-editorial` · `chess` · `matrix` · `midnight` · `neon` · `ocean` · `github` · `github-light`
 
 _(omit style for the default `premium` dark)_
 
@@ -135,7 +157,7 @@ _(omit style for the default `premium` dark)_
 ```
 
 <details>
-<summary>Summary in all 16 styles</summary>
+<summary>Summary in other styles</summary>
 
 **`premium`**
 
@@ -212,7 +234,7 @@ _(omit style for the default `premium` dark)_
 </div>
 
 <details>
-<summary>Line chart in all 16 styles</summary>
+<summary>Line chart in other styles</summary>
 
 **`premium`**
 
@@ -291,7 +313,7 @@ _(omit style for the default `premium` dark)_
 </div>
 
 <details>
-<summary>Hero card in all 16 styles</summary>
+<summary>Hero card in other styles</summary>
 
 **`premium`**
 
@@ -368,7 +390,7 @@ Last 13 weeks, with best streak, busiest day and active days.
 </div>
 
 <details>
-<summary>Activity in all 16 styles</summary>
+<summary>Activity in other styles</summary>
 
 **`premium`**
 
@@ -445,7 +467,7 @@ Filled node = win, hollow = loss; the diff on the right is the rating change.
 </div>
 
 <details>
-<summary>Git log in all 16 styles</summary>
+<summary>Git log in other styles</summary>
 
 **`premium`**
 
@@ -522,7 +544,7 @@ Rapid, blitz and bullet with trend and sparkline.
 </div>
 
 <details>
-<summary>Ticker in all 16 styles</summary>
+<summary>Ticker in other styles</summary>
 
 **`premium`**
 
@@ -599,7 +621,7 @@ Ratings, record, win rate and recent form in a terminal window.
 </div>
 
 <details>
-<summary>chessfetch in all 16 styles</summary>
+<summary>chessfetch in other styles</summary>
 
 **`premium`**
 
@@ -676,7 +698,7 @@ Uses GitHub's own syntax colours in the `github` styles and the style accent els
 </div>
 
 <details>
-<summary>Code card in all 16 styles</summary>
+<summary>Code card in other styles</summary>
 
 **`premium`**
 
@@ -753,7 +775,7 @@ Seen from your side of the board, with the result as the headline.
 </div>
 
 <details>
-<summary>Last game in all 16 styles</summary>
+<summary>Last game in other styles</summary>
 
 **`premium`**
 
@@ -830,7 +852,7 @@ The halves stay light and dark in every style.
 </div>
 
 <details>
-<summary>White vs Black in all 16 styles</summary>
+<summary>White vs Black in other styles</summary>
 
 **`premium`**
 
@@ -907,7 +929,7 @@ Bar length = games played; the split is win / draw / loss.
 </div>
 
 <details>
-<summary>Openings in all 16 styles</summary>
+<summary>Openings in other styles</summary>
 
 **`premium`**
 
@@ -988,7 +1010,7 @@ Win / draw / loss ring around the rating. One file per `{mode}`.
 </div>
 
 <details>
-<summary>Medallion in all 16 styles</summary>
+<summary>Medallion in other styles</summary>
 
 **`premium`**
 
@@ -1065,7 +1087,7 @@ No background: ink follows the reader's light/dark setting via `prefers-color-sc
 </div>
 
 <details>
-<summary>Bare in all 16 styles</summary>
+<summary>Bare in other styles</summary>
 
 **`premium`**
 
@@ -1188,6 +1210,6 @@ MIT — see [LICENSE](LICENSE)
 
 ### Claude
 
-Warm terracotta accents with a serif display face and system font fallbacks. Existing win/draw/loss colors and shape encodings remain unchanged. All 22 card formats are generated by the scheduled workflow.
+Warm terracotta accents with a serif display face and system font fallbacks. Existing win/draw/loss colors and shape encodings remain unchanged. All 23 card formats are generated by the scheduled workflow.
 
 ![Claude gitlog](./assets/chess-gitlog-claude.svg)
