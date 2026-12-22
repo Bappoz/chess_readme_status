@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg viewBox="0 0 340 210" width="340" height="210" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="BULLET rating 797, 52% win rate over 617 games">
+<svg viewBox="0 0 340 210" width="340" height="210" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="BULLET rating 815, 52% win rate over 623 games">
 <style>svg{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif}text{fill:#f0e9f8;white-space:pre}.bg{fill:#0c0a12}.acc{fill:#c85cf0}.win{fill:#1baf7a}.draw{fill:#8b8f96}.loss{fill:#d03b3b}.lbl{font-size:10px;font-weight:600;letter-spacing:.18em;fill:#8d84a0}.cap{font-size:10.5px;font-weight:500;fill:#8d84a0}.num{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-weight:700;letter-spacing:-.02em}.tick{font-size:9px;font-weight:500;fill:#8d84a0;opacity:.75}.dl{font-size:10px;font-weight:600}.rule{stroke:#201b2c;stroke-width:1;fill:none}.grid{stroke:#201b2c;stroke-width:1;fill:none;opacity:.7}.ln{fill:none;stroke:#c85cf0;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.ring{stroke:#0c0a12;stroke-width:2}.hollow{fill:none;stroke-width:1.5}.sq{fill:#f0e9f8;opacity:.035}</style>
 <rect class="bg" width="340" height="210" rx="16"/>
 
 <g class="acc" transform="translate(23.0,21.8) scale(0.2000)"><circle cx="50" cy="22" r="13"/><path d="M37 38h26a2.5 2.5 0 0 1 0 5H37a2.5 2.5 0 0 1 0-5z"/><path d="M42 46h16c1 13 5 24 13 33H29c8-9 12-20 13-33z"/><path d="M24 82h52a7 7 0 0 1 7 7v7H17v-7a7 7 0 0 1 7-7z"/></g>
 <text class="lbl" x="49" y="38">BULLET</text>
-<text class="num" x="26" y="96" style="font-size:55px">797</text>
-<path fill="#1baf7a" d="M30 115L34 121H26Z"/><text class="dl" x="42" y="122" fill="#1baf7a">+40</text><text class="cap" x="69.8" y="122">last 20</text>
-<rect x="26.0" y="134" width="147.8" height="3" rx="1.5" fill="#c85cf0" opacity="1"/><rect x="175.8" y="134" width="6.9" height="3" rx="1.5" fill="#c85cf0" opacity="0.4"/><rect x="184.7" y="134" width="129.3" height="3" rx="1.5" fill="#c85cf0" opacity="0.15"/>
-<path class="ln" style="stroke-width:1.6" d="M26.0 171.6C28.5 171.1 36.1 169.4 41.2 168.2C46.2 167.1 51.3 165.9 56.3 164.8C61.4 163.6 66.4 162.5 71.5 161.4C76.5 160.2 81.6 157.9 86.6 157.9C91.7 157.9 96.7 160.2 101.8 161.4C106.8 162.5 111.9 163.6 116.9 164.8C122.0 165.9 127.1 167.1 132.1 168.2C137.2 169.4 142.2 170.4 147.3 171.6C152.3 172.8 157.4 175.4 162.4 175.5C167.5 175.6 172.5 172.1 177.6 172.1C182.6 172.1 187.7 175.5 192.7 175.5C197.8 175.5 202.8 173.2 207.9 172.1C212.9 170.9 218.0 169.8 223.1 168.6C228.1 167.4 233.2 166.0 238.2 164.8C243.3 163.6 248.3 161.4 253.4 161.4C258.4 161.4 263.5 164.8 268.5 164.8C273.6 164.8 278.6 162.5 283.7 161.4C288.7 160.2 293.8 159.1 298.8 157.9C303.9 156.8 311.5 155.1 314.0 154.5"/><circle class="acc ring" cx="314.0" cy="154.5" r="2.6"/>
+<text class="num" x="26" y="96" style="font-size:55px">815</text>
+<path fill="#1baf7a" d="M30 115L34 121H26Z"/><text class="dl" x="42" y="122" fill="#1baf7a">+42</text><text class="cap" x="69.8" y="122">last 20</text>
+<rect x="26.0" y="134" width="148.2" height="3" rx="1.5" fill="#c85cf0" opacity="1"/><rect x="176.2" y="134" width="6.8" height="3" rx="1.5" fill="#c85cf0" opacity="0.4"/><rect x="185.0" y="134" width="129.0" height="3" rx="1.5" fill="#c85cf0" opacity="0.15"/>
+<path class="ln" style="stroke-width:1.6" d="M26.0 167.7C28.5 168.1 36.1 169.3 41.2 170.2C46.2 171.0 51.3 171.8 56.3 172.7C61.4 173.6 66.4 175.4 71.5 175.5C76.5 175.5 81.6 173.0 86.6 173.0C91.7 173.0 96.7 175.5 101.8 175.5C106.8 175.5 111.9 173.8 116.9 173.0C122.0 172.1 127.1 171.4 132.1 170.5C137.2 169.6 142.2 168.5 147.3 167.7C152.3 166.8 157.4 165.2 162.4 165.2C167.5 165.2 172.5 167.7 177.6 167.7C182.6 167.7 187.7 166.0 192.7 165.2C197.8 164.3 202.8 163.5 207.9 162.7C212.9 161.8 218.0 161.0 223.1 160.1C228.1 159.3 233.2 158.5 238.2 157.6C243.3 156.8 248.3 155.1 253.4 155.1C258.4 155.1 263.5 157.7 268.5 157.6C273.6 157.6 278.6 154.9 283.7 154.8C288.7 154.7 293.8 157.1 298.8 157.0C303.9 157.0 311.5 154.9 314.0 154.5"/><circle class="acc ring" cx="314.0" cy="154.5" r="2.6"/>
 <line class="rule" x1="26" y1="188" x2="314" y2="188"/>
-<text class="cap" x="26" y="203">52% win · 617 games</text>
-<text class="cap" x="314" y="203" text-anchor="end">peak 801</text>
+<text class="cap" x="26" y="203">52% win · 623 games</text>
+<text class="cap" x="314" y="203" text-anchor="end">peak 815</text>
 </svg>
