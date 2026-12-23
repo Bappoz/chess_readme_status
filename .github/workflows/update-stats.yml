@@ -64,6 +64,10 @@ jobs:
           exit "${PIPESTATUS[0]}"
         timeout-minutes: 5
 
+      - name: 🧪 Conferir os SVGs gerados
+        run: npm test
+        timeout-minutes: 2
+
       - name: 📊 Verificar mudanças
         id: verify-changes
         run: |
