@@ -6,7 +6,7 @@
   "main": "scripts/generate-svg.js",
   "scripts": {
     "generate": "node scripts/generate-svg.js",
-    "test": "node scripts/generate-svg.js"
+    "test": "node --test tests/*.test.js"
   },
   "keywords": [
     "chess",
